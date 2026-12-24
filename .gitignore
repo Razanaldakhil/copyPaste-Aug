@@ -3,3 +3,4 @@ out
 debug_cp
 .venv
 sam2.1_b.pt
+__pycache__
