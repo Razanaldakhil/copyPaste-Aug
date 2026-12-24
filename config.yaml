@@ -1,7 +1,7 @@
-dataset: shahed
-images: /home/aeelab/datasets/shahed/yt_frames/train/images
-labels: /home/aeelab/datasets/shahed/yt_frames/train/labels
-bank: bank/shahed
+dataset: car
+images: train/images
+labels:  train/labels
+bank: bank/car
 out_prefix: bg_
 bg_images : 
 bg_labels: 
@@ -33,22 +33,19 @@ debug_dir: debug_cp
 
 
 classes:
-  shahed:
+  car:
     id: 0
-    regions: [sky]
-    contact: air
+    regions: [ground]
+    contact: road
     shadow: false
     flip: true
 
 
 view_prompts:
   top:
-    aerial: [
-      "aerial view of a Shahed drone seen from above, showing its top silhouette or flying at a high angle with both top and side visible",
-      "bird's-eye or tilted high-angle photo of a Shahed drone in flight against the sky or ground"
+    aerial: [?,?
     ]
 
     ground: [
-      "ground-level photo looking upward at a Shahed drone in the sky, with power lines, poles, trees or buildings clearly visible in the foreground",
-      "low-angle shot from the ground looking up at a Shahed drone overhead"
+      ?,?
     ]
