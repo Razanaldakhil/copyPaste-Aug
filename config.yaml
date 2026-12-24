@@ -1,0 +1,54 @@
+dataset: shahed
+images: /home/aeelab/datasets/shahed/yt_frames/train/images
+labels: /home/aeelab/datasets/shahed/yt_frames/train/labels
+bank: bank/shahed
+out_prefix: bg_
+bg_images : 
+bg_labels: 
+
+
+sam_weights: sam2.1_b.pt
+clip_model: openai/clip-vit-base-patch32
+seg_model: nvidia/segformer-b2-finetuned-ade-512-512
+
+filter:
+  min_size: 32
+  border: 3
+  max_iou: 0.05
+  min_frac: 0.35
+
+ 
+prob: 0.5         
+copies: 1          
+min_paste: 1
+max_paste: 3
+topk: 20
+max_attempts: 50
+min_coverage: 0.6
+max_overlap: 0.3
+drop_threshold: 0.7
+out_images: out/images      
+out_labels: out/labels
+debug_dir: debug_cp
+
+
+classes:
+  shahed:
+    id: 0
+    regions: [sky]
+    contact: air
+    shadow: false
+    flip: true
+
+
+view_prompts:
+  top:
+    aerial: [
+      "aerial view of a Shahed drone seen from above, showing its top silhouette or flying at a high angle with both top and side visible",
+      "bird's-eye or tilted high-angle photo of a Shahed drone in flight against the sky or ground"
+    ]
+
+    ground: [
+      "ground-level photo looking upward at a Shahed drone in the sky, with power lines, poles, trees or buildings clearly visible in the foreground",
+      "low-angle shot from the ground looking up at a Shahed drone overhead"
+    ]

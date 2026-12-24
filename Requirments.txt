@@ -1,0 +1,9 @@
+torch
+transformers
+ultralytics 
+opencv-python
+numpy
+tqdm
+pyyaml
+
+
